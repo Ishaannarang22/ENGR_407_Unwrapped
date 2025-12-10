@@ -9,16 +9,17 @@ interface SlideWrapperProps {
   className?: string;
   id?: string;
   audioSrc?: string;
+  audioStartTime?: number;
 }
 
-export function SlideWrapper({ children, className = "", id, audioSrc }: SlideWrapperProps) {
+export function SlideWrapper({ children, className = "", id, audioSrc, audioStartTime }: SlideWrapperProps) {
   return (
     <section
       id={id}
       className={`relative h-screen w-full flex items-center justify-center overflow-hidden snap-start snap-always ${className}`}
       style={{ minHeight: "100vh", height: "100vh" }}
     >
-      {audioSrc && id && <SlideAudio trackId={id} src={audioSrc} />}
+      {audioSrc && id && <SlideAudio trackId={id} src={audioSrc} startTime={audioStartTime} />}
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}

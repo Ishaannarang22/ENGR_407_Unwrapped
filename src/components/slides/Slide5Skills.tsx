@@ -11,9 +11,10 @@ import { NeonBadge } from "../ui/NeonBadge";
 
 interface SlideProps {
   audioSrc?: string;
+  audioStartTime?: number;
 }
 
-export function Slide5Skills({ audioSrc }: SlideProps) {
+export function Slide5Skills({ audioSrc, audioStartTime }: SlideProps) {
   const skills = [
     { name: "Rapid Prototyping", value: 95, color: "pink" as const, rank: "#1" },
     { name: "Talking to Strangers Like a Salesman", value: 88, color: "blue" as const, rank: "#2" },
@@ -22,7 +23,7 @@ export function Slide5Skills({ audioSrc }: SlideProps) {
   ];
 
   return (
-    <SlideWrapper id="skills" audioSrc={audioSrc}>
+    <SlideWrapper id="skills" audioSrc={audioSrc} audioStartTime={audioStartTime}>
       <GradientBackground variant="bubbles" />
       <BubblesFloatingElements />
 

@@ -11,9 +11,10 @@ import { NeonBadge } from "../ui/NeonBadge";
 
 interface SlideProps {
   audioSrc?: string;
+  audioStartTime?: number;
 }
 
-export function Slide3CrashBurn({ audioSrc }: SlideProps) {
+export function Slide3CrashBurn({ audioSrc, audioStartTime }: SlideProps) {
   const stats = [
     { label: "Customers Interacted With", value: "65+", icon: "👥" },
     { label: "Assignments Skipped", value: "2", icon: "📝" },
@@ -21,7 +22,7 @@ export function Slide3CrashBurn({ audioSrc }: SlideProps) {
   ];
 
   return (
-    <SlideWrapper id="crash-burn" audioSrc={audioSrc}>
+    <SlideWrapper id="crash-burn" audioSrc={audioSrc} audioStartTime={audioStartTime}>
       <GradientBackground variant="fire" />
       <FireFloatingElements />
 

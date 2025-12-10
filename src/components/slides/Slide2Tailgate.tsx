@@ -10,9 +10,10 @@ import { NeonBadge } from "../ui/NeonBadge";
 
 interface SlideProps {
   audioSrc?: string;
+  audioStartTime?: number;
 }
 
-export function Slide2Tailgate({ audioSrc }: SlideProps) {
+export function Slide2Tailgate({ audioSrc, audioStartTime }: SlideProps) {
   const stats = [
     { label: "Minutes Spent", value: "1,014", color: "pink" as const },
     { label: "Play-Testers", value: "88", color: "blue" as const },
@@ -21,7 +22,7 @@ export function Slide2Tailgate({ audioSrc }: SlideProps) {
   ];
 
   return (
-    <SlideWrapper id="tailgate" audioSrc={audioSrc}>
+    <SlideWrapper id="tailgate" audioSrc={audioSrc} audioStartTime={audioStartTime}>
       <GradientBackground variant="tailgate" />
       <TailgateFloatingElements />
 

@@ -8,11 +8,12 @@ import { AnimatedText } from "../ui/AnimatedText";
 
 interface SlideProps {
   audioSrc?: string;
+  audioStartTime?: number;
 }
 
-export function Slide7Final({ audioSrc }: SlideProps) {
+export function Slide7Final({ audioSrc, audioStartTime }: SlideProps) {
   return (
-    <SlideWrapper id="final" audioSrc={audioSrc}>
+    <SlideWrapper id="final" audioSrc={audioSrc} audioStartTime={audioStartTime}>
       <GradientBackground variant="spotlight" />
       <SpotlightParticles />
 

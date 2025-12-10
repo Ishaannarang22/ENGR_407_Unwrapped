@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, useRef, useCallback, useEffect } from "react";
 
 interface AudioContextType {
-  playTrack: (trackId: string, src: string) => void;
+  playTrack: (trackId: string, src: string, startTime?: number) => void;
   stopTrack: () => void;
   currentTrack: string | null;
   isPlaying: boolean;
@@ -49,7 +49,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const playTrack = useCallback(
-    (trackId: string, src: string) => {
+    (trackId: string, src: string, startTime?: number) => {
       if (!audioRef.current || !hasInteracted) return;
 
       // If same track, don't restart
@@ -57,6 +57,35 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
 
       // Fade out current track then switch
       const audio = audioRef.current;
+      const audioStartTime = startTime ?? 0;
+
+      const playNewTrack = () => {
+        audio.src = src;
+        audio.volume = 0;
+        audio.load();
+
+        // Set start time after a brief delay to ensure audio is ready
+        setTimeout(() => {
+          audio.currentTime = audioStartTime;
+          audio
+            .play()
+            .then(() => {
+              setCurrentTrack(trackId);
+              setIsPlaying(true);
+              // Fade in
+              let fadeInVol = 0;
+              const fadeIn = setInterval(() => {
+                if (fadeInVol < 0.5) {
+                  fadeInVol += 0.05;
+                  audio.volume = Math.min(0.5, fadeInVol);
+                } else {
+                  clearInterval(fadeIn);
+                }
+              }, 50);
+            })
+            .catch((e) => console.log("Audio play failed:", e));
+        }, 100);
+      };
 
       const fadeOutAndSwitch = () => {
         // Quick fade out
@@ -68,25 +97,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
           } else {
             clearInterval(fadeOut);
             audio.pause();
-            audio.src = src;
-            audio.volume = 0;
-            audio
-              .play()
-              .then(() => {
-                setCurrentTrack(trackId);
-                setIsPlaying(true);
-                // Fade in
-                let fadeInVol = 0;
-                const fadeIn = setInterval(() => {
-                  if (fadeInVol < 0.5) {
-                    fadeInVol += 0.05;
-                    audio.volume = Math.min(0.5, fadeInVol);
-                  } else {
-                    clearInterval(fadeIn);
-                  }
-                }, 50);
-              })
-              .catch((e) => console.log("Audio play failed:", e));
+            playNewTrack();
           }
         }, 30);
       };
@@ -94,26 +105,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       if (isPlaying) {
         fadeOutAndSwitch();
       } else {
-        audio.src = src;
-        audio.currentTime = 39; // Start at 39 seconds
-        audio.volume = 0;
-        audio
-          .play()
-          .then(() => {
-            setCurrentTrack(trackId);
-            setIsPlaying(true);
-            // Fade in
-            let fadeInVol = 0;
-            const fadeIn = setInterval(() => {
-              if (fadeInVol < 0.5) {
-                fadeInVol += 0.05;
-                audio.volume = Math.min(0.5, fadeInVol);
-              } else {
-                clearInterval(fadeIn);
-              }
-            }, 50);
-          })
-          .catch((e) => console.log("Audio play failed:", e));
+        playNewTrack();
       }
     },
     [currentTrack, isPlaying, hasInteracted]
